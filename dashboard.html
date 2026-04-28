@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Time Tracking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="dashboard">
+
+    <!-- HEADER -->
+    <div class="top-bar">
+      <h2>Human Nature Dashboard</h2>
+      <p>Sales Time Tracking System</p>
+    </div>
+
+    <!-- EMPLOYEE INFO -->
+    <div class="card">
+      <h3>Employee Session</h3>
+      <p id="employeeInfo">Logged in as: EMPLOYEE</p>
+    </div>
+
+    <!-- TIMER CONTROLS -->
+    <div class="card">
+
+      <h3>Task Timer</h3>
+
+      <button onclick="startTask()">Start</button>
+      <button onclick="endTask()">End</button>
+
+      <div class="time-display">
+        <p>Start Time: <span id="startTime">--</span></p>
+        <p>End Time: <span id="endTime">--</span></p>
+        <p>Handling Time: <span id="duration">--</span></p>
+      </div>
+
+    </div>
+
+    <!-- TASK FORM -->
+    <div class="card">
+
+      <h3>Task Details</h3>
+
+      <input type="text" id="customer" placeholder="Customer Name">
+
+      <select id="channel">
+        <option value="">Select Channel</option>
+        <option>Call</option>
+        <option>Chat</option>
+        <option>Email</option>
+      </select>
+
+      <select id="queryType">
+        <option value="">Query Type</option>
+        <option>Sales</option>
+        <option>Support</option>
+        <option>Technical</option>
+      </select>
+
+      <textarea id="remarks" placeholder="Remarks"></textarea>
+
+      <button onclick="submitTask()">Submit</button>
+
+    </div>
+
+  </div>
+  
+<script type="module">
+  // Firebase core
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-analytics.js";
+
+  // Firestore (IMPORTANT for your time tracking system)
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+  // Your Firebase config
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "hn-timeandmorionmonitoringsys.firebaseapp.com",
+    databaseURL: "https://hn-timeandmorionmonitoringsys-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "hn-timeandmorionmonitoringsys",
+    storageBucket: "hn-timeandmorionmonitoringsys.appspot.com",
+    messagingSenderId: "560075324699",
+    appId: "1:560075324699:web:a0c73574ab4eb652a767be",
+    measurementId: "G-PDRPPQTKRZ"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const db = getFirestore(app);
+
+  // Make Firebase available globally for dashboard.js
+  window.db = db;
+  window.addDoc = addDoc;
+  window.collection = collection;
+</script>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="dashboard">
+
+    <!-- HEADER -->
+    <div class="top-bar">
+      <h2>Admin Dashboard</h2>
+      <p>All Employee Time Tracking Logs</p>
+    </div>
+
+    <div class="analytics">
+
+  <div class="card stat">
+    <h4>Total Logs</h4>
+    <h2 id="totalLogs">0</h2>
+  </div>
+
+  <div class="card stat">
+    <h4>Total Employees</h4>
+    <h2 id="totalEmployees">0</h2>
+  </div>
+
+  <div class="card stat">
+    <h4>Total Handling Time</h4>
+    <h2 id="totalTime">0 mins</h2>
+  </div>
+
+  <div class="card stat">
+    <h4>Average Handling Time</h4>
+    <h2 id="avgTime">0 mins</h2>
+  </div>
+
+</div>
+
+    <!-- TABLE CARD -->
+    <div class="card">
+
+      <h3>Employee Logs</h3>
+
+      <table border="1" width="100%" id="logsTable">
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Customer</th>
+            <th>Channel</th>
+            <th>Query Type</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Duration (mins)</th>
+            <th>Date Created</th>
+          </tr>
+        </thead>
+
+        <tbody id="logsBody">
+          <!-- Firebase data will appear here -->
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- FIREBASE -->
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+  import { getFirestore, collection, onSnapshot, query, orderBy } 
+  from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "hn-timeandmorionmonitoringsys.firebaseapp.com",
+    projectId: "hn-timeandmorionmonitoringsys",
+    storageBucket: "hn-timeandmorionmonitoringsys.appspot.com",
+    messagingSenderId: "560075324699",
+    appId: "1:560075324699:web:a0c73574ab4eb652a767be"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.db = db;
+  window.collection = collection;
+  window.onSnapshot = onSnapshot;
+  window.query = query;
+  window.orderBy = orderBy;
+</script>
+
+<script src="admin.js"></script>
+</body>
+</html>
